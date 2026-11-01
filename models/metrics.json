@@ -1,0 +1,18 @@
+{
+  "rows": 8036,
+  "train_rows": 6731,
+  "validation_rows": 1200,
+  "parameters": 252219,
+  "epochs_completed": 10,
+  "validation_mse": 0.01687716506421566,
+  "validation_mae": 0.10042217373847961,
+  "zero_steering_mse": 0.018366970121860504,
+  "mean_steering_mse": 0.01835361123085022,
+  "simulator_lap_verified": true,
+  "backend": "tensorflow",
+  "devices": [
+    "PhysicalDevice(name='/physical_device:CPU:0', device_type='CPU')"
+  ],
+  "lap_verification_source": "user_visual_observation",
+  "lap_verification_report": "D:\\Training-selfdriving-car\\logs\\run-20261025-170351\\lap-verification.json"
+}

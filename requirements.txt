@@ -1,0 +1,8 @@
+tensorflow==2.20.0
+opencv-python-headless==4.11.0.86
+pillow>=11,<12
+python-socketio==4.6.1
+python-engineio==3.14.2
+aiohttp>=3.11,<4
+matplotlib>=3.9,<4
+requests>=2.32,<3

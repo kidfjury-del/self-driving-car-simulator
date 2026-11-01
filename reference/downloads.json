@@ -1,0 +1,16 @@
+[
+  {
+    "filename": "term1-simulator-windows.zip",
+    "url": "https://s3-us-west-1.amazonaws.com/udacity-selfdrivingcar/Term1-Sim/term1-simulator-windows.zip",
+    "size": 107253215,
+    "sha256": "c7c6103cf4f3968c4e80b9d05d6b033512d9a92f0c11cbd34898804d878aedc5",
+    "zip_members": 134
+  },
+  {
+    "filename": "udacity-data.zip",
+    "url": "https://d17h27t6h515a5.cloudfront.net/topher/2016/December/584f6edd_data/data.zip",
+    "size": 333137665,
+    "sha256": "7ca6aba7f72df475de32959b3b7a5a825b345c94307e715639dc2a13eb61dd0c",
+    "zip_members": 48224
+  }
+]
