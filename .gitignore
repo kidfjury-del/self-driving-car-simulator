@@ -1,0 +1,25 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Large downloads created by Setup.cmd (simulator ~107 MB, sample data ~333 MB)
+downloads/
+simulator/
+data/
+
+# Driving runs: telemetry and camera recordings (can exceed 1 GB)
+logs/
+*.log
+
+# Extra training experiments (pass --output models/<name>); the default model stays tracked
+models/*/
+models/incomplete-*
+
+# Secrets
+.env
+.env.*
