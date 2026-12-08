@@ -17,6 +17,11 @@ from aiohttp import web
 import tensorflow as tf
 from common import preprocess
 
+# Recordings are split into one-minute files (at 20 fps). An MP4 only becomes
+# playable once its writer is released, so closing the console window or
+# killing the process now loses at most the current minute, not the whole run.
+SEGMENT_FRAMES = 20 * 60
+
 def number(value):
     return float(str(value).replace(",", ".").replace(" ", ""))
 
@@ -56,7 +61,7 @@ def main():
     run.mkdir(parents=True, exist_ok=True)
     f = (run / "telemetry.csv").open("w", newline="")
     writer = csv.writer(f); writer.writerow(["seconds", "speed_mph", "steering", "throttle", "target_mph", "inference_ms"])
-    state = {"frames":0, "started":None, "video":None, "last_print":0}
+    state = {"frames":0, "started":None, "video":None, "video_frames":0, "segment":0, "last_print":0}
     async def control(sid, steering, throttle):
         await sio.emit("steer", {"steering_angle":format(steering,".6f"), "throttle":format(throttle,".6f")}, room=sid)
     @sio.on("connect")
@@ -84,12 +89,15 @@ def main():
             writer.writerow([elapsed, speed, steering, throttle, target, ms])
             state["frames"] += 1
             if args.record:
-                if state["video"] is None:
+                if state["video"] is None or state["video_frames"] >= SEGMENT_FRAMES:
+                    if state["video"] is not None: state["video"].release()
                     h,w = bgr.shape[:2]
-                    state["video"] = cv2.VideoWriter(str(run/"camera.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 20, (w,h))
+                    path = run / f"camera-{state['segment']:03d}.mp4"
+                    state["video"] = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 20, (w,h))
                     if not state["video"].isOpened(): raise RuntimeError("Cannot open video writer")
+                    state["segment"] += 1; state["video_frames"] = 0
                 cv2.putText(bgr, f"{speed:.1f} mph steer {steering:+.3f}", (5,18), cv2.FONT_HERSHEY_SIMPLEX, .4, (0,255,0), 1)
-                state["video"].write(bgr)
+                state["video"].write(bgr); state["video_frames"] += 1
             if elapsed - state["last_print"] >= 5:
                 f.flush(); state["last_print"] = elapsed
                 print(f"{elapsed:.0f}s | {speed:.1f} mph | steer {steering:+.3f} | {ms:.0f} ms", flush=True)
