@@ -105,7 +105,7 @@ after training. A low validation loss alone does not establish autonomous drivin
 The real acceptance test is a visually observed complete lake-track lap with all
 wheels on the road and no intervention. The stock telemetry has no position,
 lap-counter or off-road field, so the server does not claim to detect those.
-Run videos (`logs/run-*/camera.mp4`) use fixed 20 fps and may play faster or slower
+Run videos (`logs/run-*/camera-000.mp4`, `camera-001.mp4`, ... one file per minute) use fixed 20 fps and may play faster or slower
 than real time; `telemetry.csv` stores actual elapsed times. To compute the NVIDIA-style
 autonomy score after manually counting takeovers: `(1 - 6*takeovers/lap_seconds)*100`.
 Record recoveries and retrain when the model leaves the road.
